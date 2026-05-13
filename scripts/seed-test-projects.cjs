@@ -51,6 +51,9 @@ async function seed() {
         
         const caseId = res.lastInsertRowid;
         
+        // Вставляем производителя в связующую таблицу
+        db.prepare('INSERT INTO case_manufacturers (case_id, manufacturer_id) VALUES (?, ?)').run(caseId, manufacturerId);
+        
         // Разное количество фото в галерее (от 0 до 6)
         const galleryCount = Math.floor(Math.random() * 7);
         for (let g = 0; g < galleryCount; g++) {

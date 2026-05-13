@@ -46,6 +46,15 @@ db.exec(`
     FOREIGN KEY (case_id) REFERENCES cases(id) ON DELETE CASCADE
   );
 
+  -- Производители кейса (Многие ко многим)
+  CREATE TABLE IF NOT EXISTS case_manufacturers (
+    case_id INTEGER,
+    manufacturer_id INTEGER,
+    PRIMARY KEY (case_id, manufacturer_id),
+    FOREIGN KEY (case_id) REFERENCES cases(id) ON DELETE CASCADE,
+    FOREIGN KEY (manufacturer_id) REFERENCES manufacturers(id) ON DELETE CASCADE
+  );
+
   -- FAQ
   CREATE TABLE IF NOT EXISTS faqs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
