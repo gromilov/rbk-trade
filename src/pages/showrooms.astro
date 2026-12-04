@@ -3,6 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Contact from "../components/Contact.astro";
+import Modal from "../components/UI/Modal.astro";
+import Form from "../components/Form.astro";
 import db from "../lib/db";
 
 const showrooms = db.prepare('SELECT * FROM stores').all();
@@ -93,6 +95,10 @@ function getMapUrl(url) {
   </main>
 
   <Footer />
+
+  <Modal id="formModal">
+    <Form />
+  </Modal>
 </Layout>
 
 <style lang="scss">

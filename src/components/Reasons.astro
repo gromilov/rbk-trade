@@ -490,8 +490,15 @@ const initialSlides =
       if (cta) {
         cta.addEventListener("click", () => {
           const modalId = cta.getAttribute("data-modal");
-          const modal = modalId ? document.getElementById(modalId) : null;
-          if (modal) modal.classList.add("active");
+          if (modalId && typeof (window as any).openModal === "function") {
+            (window as any).openModal(modalId);
+          } else if (modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+              modal.style.display = "flex";
+              document.body.style.overflow = "hidden";
+            }
+          }
         });
       }
     });

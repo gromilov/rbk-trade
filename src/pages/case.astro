@@ -6,6 +6,8 @@ import Stores from "../components/Stores.astro";
 import FAQ from "../components/FAQ.astro";
 import Contact from "../components/Contact.astro";
 import BannerNew from "../components/BannerNew.astro";
+import Modal from "../components/UI/Modal.astro";
+import Form from "../components/Form.astro";
 import db from "../lib/db";
 
 const slug = Astro.url.searchParams.get("slug");
@@ -158,6 +160,10 @@ try {
   </main>
 
   <Footer />
+
+  <Modal id="formModal">
+    <Form />
+  </Modal>
 </Layout>
 
 <style lang="scss">

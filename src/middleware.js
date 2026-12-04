@@ -7,7 +7,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
   
   // Если запрос идет к /uploads/
   if (url.pathname.startsWith('/uploads/')) {
-    const fileName = url.pathname.replace('/uploads/', '');
+    // decodeURIComponent чтобы кириллица и спецсимволы в именах файлов корректно резолвились
+    const rawFileName = url.pathname.replace('/uploads/', '');
+    const fileName = decodeURIComponent(rawFileName);
     const filePath = path.join(process.cwd(), 'public', 'uploads', fileName);
     
     try {

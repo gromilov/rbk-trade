@@ -40,7 +40,17 @@ export const POST = async ({ request }) => {
     console.log(`📸 Received via Text/Base64: ${filename} (${buffer.length} bytes)`);
 
     const originalName = filename || "upload.jpg";
-    const fileName = `${Date.now()}-${originalName.replace(/\s+/g, '-').toLowerCase()}`;
+    // Транслитерируем кириллицу и убираем спецсимволы, чтобы имя файла было безопасным для URL
+    const translitMap = {'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};
+    const safeName = originalName
+      .toLowerCase()
+      .split('')
+      .map(c => translitMap[c] ?? c)
+      .join('')
+      .replace(/[^a-z0-9._-]/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
+    const fileName = `${Date.now()}-${safeName || 'upload.jpg'}`;
     const uploadDir = path.join(process.cwd(), 'public', 'uploads');
     
     await fs.mkdir(uploadDir, { recursive: true });
